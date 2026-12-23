@@ -1,103 +1,504 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mahendra Gaur | Computational Biologist</title>
-<meta name="description" content="Mahendra Gaur: genomics, multi-omics and computational drug discovery.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f7f9fb;--fg:#14233b;--mu:#516079;--ac:#0b6e75;--al:#e6eef2;--card:#fff;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1a2b;--fg:#e8eef5;--mu:#a5b4c8;--ac:#5fc4c0;--al:#24364f;--card:#14233a;color-scheme:dark}}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4rem}
-body{margin:0;background:var(--bg);color:var(--fg);font:1.07rem/1.65 'Source Sans 3',sans-serif}
-h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15}h1{font-size:clamp(2.6rem,7vw,4.4rem);margin:0}h2{font-size:2rem;margin:0 0 1.2rem}h3{margin:0;font-size:1.15rem}
-a{color:var(--ac)}nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--al);z-index:2}
-nav div,section,footer{max-width:62rem;margin:auto;padding:.9rem 1.25rem}nav div{display:flex;flex-wrap:wrap;gap:1.2rem}nav a{text-decoration:none;color:var(--fg)}
-section{padding-top:3.5rem;padding-bottom:1rem}
-.hero{display:flex;gap:2rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.hero>div:first-child{max-width:38rem}
-.photo{width:14rem;height:14rem;border-radius:50%;background:var(--al);display:grid;place-items:center;font:600 3.5rem Fraunces,serif;overflow:hidden;position:relative}.photo img{position:absolute;width:100%;height:100%;object-fit:cover}
-.btn{display:inline-block;border:2px solid var(--ac);border-radius:6px;padding:.45rem 1rem;margin:0 .5rem .5rem 0;text-decoration:none;font-weight:600}.fill{background:var(--ac);color:var(--bg)}
-.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:1rem 0 .4rem}.bar i{background:var(--ac)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.5rem}
-.card{background:var(--card);border:1px solid var(--al);border-radius:8px;padding:1.1rem}
-.tl{border-left:2px solid var(--ac);padding-left:1.2rem}.tl article{margin-bottom:1.6rem}
-.mu{color:var(--mu);margin:.2rem 0}li{margin-bottom:.8rem}
-</style></head>
-<script>
-(()=>{
-  const hero = document.getElementById('top');
-  const c = document.createElement('canvas'), x = c.getContext('2d');
-  hero.style.position = 'relative';
-  hero.style.isolation = 'isolate';
-  c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.35';
-  hero.prepend(c);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pts = [];
-  function size(){
-    c.width = hero.clientWidth; c.height = hero.clientHeight;
-    pts = Array.from({length: Math.min(70, c.width/14)}, () => ({
-      x: Math.random()*c.width, y: Math.random()*c.height,
-      u: Math.random()*.4-.2, v: Math.random()*.4-.2
-    }));
-  }
-  function draw(){
-    x.clearRect(0,0,c.width,c.height);
-    x.fillStyle = x.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ac');
-    pts.forEach((p,i)=>{
-      p.x += p.u; p.y += p.v;
-      if(p.x<0||p.x>c.width) p.u *= -1;
-      if(p.y<0||p.y>c.height) p.v *= -1;
-      x.beginPath(); x.arc(p.x,p.y,2.5,0,7); x.fill();
-      pts.slice(i+1).forEach(q=>{
-        if(Math.hypot(p.x-q.x,p.y-q.y)<110){
-          x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(q.x,q.y); x.stroke();
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mahendra Gaur | Computational Biologist</title>
+  <meta name="description" content="Mahendra Gaur: genomics, multi-omics and computational drug discovery.">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f9fb;
+      --fg: #14233b;
+      --mu: #516079;
+      --ac: #0b6e75;
+      --al: #e6eef2;
+      --card: #ffffff;
+      --shadow: 0 6px 20px rgba(20, 35, 59, 0.06);
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0e1a2b;
+        --fg: #e8eef5;
+        --mu: #a5b4c8;
+        --ac: #5fc4c0;
+        --al: #24364f;
+        --card: #14233a;
+        --shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0e1a2b;
+      --fg: #e8eef5;
+      --mu: #a5b4c8;
+      --ac: #5fc4c0;
+      --al: #24364f;
+      --card: #14233a;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 1.07rem/1.65 'Source Sans 3', sans-serif;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Reading progress bar */
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--ac);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    h1, h2 { font-family: Fraunces, Georgia, serif; line-height: 1.15; }
+    h1 { font-size: clamp(2.5rem, 6.5vw, 4.2rem); margin: 0; }
+    h2 { font-size: 2rem; margin: 0 0 1.2rem; }
+    h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+    a { color: var(--ac); }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--al);
+      z-index: 20;
+    }
+    nav .nav-inner {
+      max-width: 62rem;
+      margin: auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.2rem;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.15rem;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--fg);
+      font-weight: 400;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    nav a.active,
+    nav a:hover {
+      color: var(--ac);
+      border-bottom-color: var(--ac);
+    }
+    nav .brand { font-weight: 700; border-bottom: none; }
+    .theme-btn {
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--al);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--ac); }
+
+    section, footer {
+      max-width: 62rem;
+      margin: auto;
+      padding: 0.9rem 1.25rem;
+    }
+    section { padding-top: 3.5rem; padding-bottom: 1.25rem; }
+
+    .hero {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      position: relative;
+      isolation: isolate;
+      padding-top: 4rem;
+      padding-bottom: 2.5rem;
+    }
+    .hero > div:first-child { max-width: 38rem; }
+    .photo {
+      width: 14rem;
+      height: 14rem;
+      border-radius: 50%;
+      background: var(--al);
+      display: grid;
+      place-items: center;
+      font: 600 3.5rem Fraunces, serif;
+      overflow: hidden;
+      position: relative;
+      border: 3px solid var(--card);
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+    .photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+
+    .btn {
+      display: inline-block;
+      border: 2px solid var(--ac);
+      border-radius: 6px;
+      padding: 0.45rem 1rem;
+      margin: 0 0.5rem 0.5rem 0;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .fill { background: var(--ac); color: var(--bg); }
+
+    .bar {
+      display: flex;
+      height: 14px;
+      border-radius: 7px;
+      overflow: hidden;
+      gap: 2px;
+      margin: 1rem 0 0.4rem;
+    }
+    .bar i { background: var(--ac); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--al);
+      border-radius: 10px;
+      padding: 1.15rem;
+      text-decoration: none;
+      color: var(--fg);
+      display: block;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    a.card:hover {
+      transform: translateY(-2px);
+      border-color: var(--ac);
+      box-shadow: var(--shadow);
+    }
+    .card p { margin: 0.35rem 0 0; color: var(--mu); font-size: 0.98rem; }
+
+    .tl { border-left: 2px solid var(--ac); padding-left: 1.2rem; }
+    .tl article { margin-bottom: 1.5rem; }
+    .mu { color: var(--mu); margin: 0.2rem 0; }
+    li { margin-bottom: 0.8rem; }
+
+    #to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      background: var(--ac);
+      color: var(--bg);
+      border: none;
+      border-radius: 999px;
+      width: 2.6rem;
+      height: 2.6rem;
+      font-size: 1.15rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: var(--shadow);
+      z-index: 30;
+    }
+    #to-top.show { opacity: 1; pointer-events: auto; }
+    #to-top:hover { transform: translateY(-2px); }
+
+    footer {
+      border-top: 1px solid var(--al);
+      margin-top: 3rem;
+      padding: 1.5rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+
+  <nav aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top">Mahendra Gaur</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="top">
+      <div>
+        <h1>Mahendra Gaur</h1>
+        <h3>Computational biologist: genomics, multi-omics and drug discovery</h3>
+        <p>I study drug-resistant pathogens and search for new uses of existing drugs, using genome analysis, molecular docking, molecular dynamics and quantum chemistry.</p>
+        <a class="btn fill" href="mailto:mahendra.gbu@gmail.com">Email me</a>
+        <a class="btn" href="Mahendra_Gaur_CV.pdf" download>Download CV</a>
+      </div>
+      <div class="photo">MG<img src="photo.jpg" alt="Mahendra Gaur" onerror="this.remove()"></div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>I work at the Drug Development and Analysis Laboratory, School of Pharmaceutical Sciences, SOA University, Bhubaneswar. Earlier, as an ICMR Senior Research Fellow, I analysed drug-resistant bacteria through whole-genome, pangenome, metagenomic and transcriptomic methods.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Drug discovery</h3>
+          <p>Virtual screening, docking, GROMACS, MM/PBSA, ORCA DFT, network pharmacology, ADMET.</p>
+        </div>
+        <div class="card">
+          <h3>Genomics</h3>
+          <p>Illumina and Nanopore data, assembly, variant calling, pangenomics, metagenomics, RNA-Seq, BEAST.</p>
+        </div>
+        <div class="card">
+          <h3>Computing</h3>
+          <p>Linux, HPC, AI-assisted Python, R and Bash workflows with systematic output validation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience and education</h2>
+      <div class="grid">
+        <div class="tl">
+          <article>
+            <h3>Laboratory Technician (Bioinformatics)</h3>
+            <p class="mu">SOA University, April 2022 to present</p>
+          </article>
+          <article>
+            <h3>Freelance Computational Scientist</h3>
+            <p class="mu">Reseapro Scientific Services, July 2025 to present</p>
+          </article>
+          <article>
+            <h3>ICMR Senior Research Fellow</h3>
+            <p class="mu">SOA University, July 2018 to January 2022</p>
+          </article>
+          <article>
+            <h3>Project Fellow</h3>
+            <p class="mu">SOA University, August 2014 to August 2017</p>
+          </article>
+        </div>
+        <div class="tl">
+          <article>
+            <h3>Ph.D. (Pursuing), Biotechnology</h3>
+            <p class="mu">Punjabi University, Patiala, 2018 to present</p>
+          </article>
+          <article>
+            <h3>M.Tech., Biotechnology (Bioinformatics)</h3>
+            <p class="mu">Gautam Buddha University, 2009 to 2012</p>
+          </article>
+          <article>
+            <h3>M.Sc., Biotechnology (Distance)</h3>
+            <p class="mu">NIMS, Jaipur, 2016 to 2018</p>
+          </article>
+          <article>
+            <h3>B.Sc., Biotechnology</h3>
+            <p class="mu">HIMT, Greater Noida, 2006 to 2009</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <p>57 publications, Scopus h-index 13.</p>
+      <div class="bar" role="img" aria-label="Publication types">
+        <i style="flex:43"></i>
+        <i style="flex:8;opacity:.7"></i>
+        <i style="flex:4;opacity:.5"></i>
+        <i style="flex:1;opacity:.35"></i>
+        <i style="flex:1;opacity:.2"></i>
+      </div>
+      <p class="mu">From left: 43 research articles, 8 book chapters, 4 Data in Brief, 1 conference article, 1 preprint.</p>
+      <ul>
+        <li>Gaur M, et al. (2026). Computational insights into the structural dynamics of the E protein’s DIII domain in Brazilian yellow fever virus. <i>ACS Omega</i> 11, 11068–11081.</li>
+        <li>Gaur M, Dash RN, Subudhi BB (2026). Identification of sulfonamide drugs as allosteric inhibitor of Chikungunya virus envelope glycoprotein. <i>Comput. Biol. Chem.</i> 120, 108737.</li>
+        <li>Sahu A, Gaur M, et al. (2023). Identification of core therapeutic targets for Monkeypox virus and repurposing potential of drugs against them. <i>Comput. Biol. Med.</i> 161, 106971.</li>
+        <li>Gaur M, et al. (2022). Characterization and comparative genomic analysis of a highly colistin-resistant <i>Chryseobacterium gallinarum</i>. <i>Front. Cell. Infect. Microbiol.</i> 12, 933006.</li>
+      </ul>
+      <a class="btn" href="https://scholar.google.com/citations?user=QpCV5AsAAAAJ&hl=en">See all on Google Scholar</a>
+    </section>
+
+    <section id="projects">
+      <h2>Projects on GitHub</h2>
+      <div class="grid" id="repos">
+        <a class="card" href="https://github.com/mgaurlab/genome_downloader">
+          <h3>genome_downloader</h3>
+          <p>Bacterial genome downloader written in Rust</p>
+        </a>
+        <a class="card" href="https://github.com/mgaurlab/cqd_builder">
+          <h3>cqd_builder</h3>
+          <p>Carbon quantum dot structure builder in Python</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Profiles and contact</h2>
+      <a class="btn" href="https://x.com/mgaurlab">X (@mgaurlab)</a>
+      <a class="btn" href="https://github.com/mgaurlab">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/mgaurlab/">LinkedIn</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=QpCV5AsAAAAJ&hl=en">Google Scholar</a>
+      <a class="btn" href="https://orcid.org/0000-0001-5800-7668">ORCID</a>
+      <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=56046590600">Scopus</a>
+      <a class="btn" href="https://www.researchgate.net/profile/Mahendra-Gaur">ResearchGate</a>
+      <a class="btn" href="https://vidwan.inflibnet.ac.in/profile/757780">Vidwan</a>
+    </section>
+  </main>
+
+  <footer class="mu">© 2026 Mahendra Gaur</footer>
+  <button id="to-top" type="button" aria-label="Back to top">↑</button>
+
+  <script>
+    // Helper: open external links in a new tab safely
+    function secureExternalLinks(root = document) {
+      root.querySelectorAll('a[href^="http"]').forEach(a => {
+        if (a.host !== location.host) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
         }
       });
+    }
+    secureExternalLinks();
+
+    // Theme toggle with localStorage persistence
+    const themeBtn = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = current ? current === 'dark' : prefersDark;
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
     });
-    if(!still) requestAnimationFrame(draw);
-  }
-  addEventListener('resize', ()=>{ size(); if(still) draw(); });
-  size(); draw();
-})();
-</script>
-<body>
-<nav><div><a href="#top"><b>Mahendra Gaur</b></a><a href="#about">About</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
-<main>
-<section class="hero" id="top"><div><h1>Mahendra Gaur</h1><h3>Computational biologist: genomics, multi-omics and drug discovery</h3>
-<p>I study drug-resistant pathogens and search for new uses of existing drugs, using genome analysis, molecular docking, molecular dynamics and quantum chemistry.</p>
-<a class="btn fill" href="mailto:mahendra.gbu@gmail.com">Email me</a><a class="btn" href="Mahendra_Gaur_CV.pdf" download>Download CV</a></div>
-<div class="photo">MG<img src="photo.jpg" alt="Mahendra Gaur" onerror="this.remove()"></div></section>
-<section id="about"><h2>About</h2><p>I work at the Drug Development and Analysis Laboratory, School of Pharmaceutical Sciences, SOA University, Bhubaneswar. Earlier, as an ICMR Senior Research Fellow, I analysed drug-resistant bacteria through whole-genome, pangenome, metagenomic and transcriptomic methods.</p>
-<div class="grid">
-<div class="card"><h3>Drug discovery</h3><p>Virtual screening, docking, GROMACS, MM/PBSA, ORCA DFT, network pharmacology, ADMET.</p></div>
-<div class="card"><h3>Genomics</h3><p>Illumina and Nanopore data, assembly, variant calling, pangenomics, metagenomics, RNA-Seq, BEAST.</p></div>
-<div class="card"><h3>Computing</h3><p>Linux, HPC, AI-assisted Python, R and Bash workflows with systematic output validation.</p></div></div></section>
-<section id="experience"><h2>Experience and education</h2><div class="grid">
-<div class="tl">
-<article><h3>Laboratory Technician (Bioinformatics)</h3><p class="mu">SOA University, April 2022 to present</p></article>
-<article><h3>Freelance Computational Scientist</h3><p class="mu">Reseapro Scientific Services, July 2025 to present</p></article>
-<article><h3>ICMR Senior Research Fellow</h3><p class="mu">SOA University, July 2018 to January 2022</p></article>
-<article><h3>Project Fellow</h3><p class="mu">SOA University, August 2014 to August 2017</p></article></div>
-<div class="tl">
-<article><h3>Ph.D. (Pursuing), Biotechnology</h3><p class="mu">Punjabi University, Patiala, 2018 to present</p></article>
-<article><h3>M.Tech., Biotechnology (Bioinformatics)</h3><p class="mu">Gautam Buddha University, 2009 to 2012</p></article>
-<article><h3>M.Sc., Biotechnology (Distance)</h3><p class="mu">NIMS, Jaipur, 2016 to 2018</p></article>
-<article><h3>B.Sc., Biotechnology</h3><p class="mu">HIMT, Greater Noida, 2006 to 2009</p></article></div></div></section>
-<section id="publications"><h2>Publications</h2><p>57 publications, Scopus h-index 13.</p>
-<div class="bar" role="img" aria-label="Publication types"><i style="flex:43"></i><i style="flex:8;opacity:.7"></i><i style="flex:4;opacity:.5"></i><i style="flex:1;opacity:.35"></i><i style="flex:1;opacity:.2"></i></div>
-<p class="mu">From left: 43 research articles, 8 book chapters, 4 Data in Brief, 1 conference article, 1 preprint.</p>
-<ul>
-<li>Gaur M, et al. (2026). Computational insights into the structural dynamics of the E protein’s DIII domain in Brazilian yellow fever virus. <i>ACS Omega</i> 11, 11068–11081.</li>
-<li>Gaur M, Dash RN, Subudhi BB (2026). Identification of sulfonamide drugs as allosteric inhibitor of Chikungunya virus envelope glycoprotein. <i>Comput. Biol. Chem.</i> 120, 108737.</li>
-<li>Sahu A, Gaur M, et al. (2023). Identification of core therapeutic targets for Monkeypox virus and repurposing potential of drugs against them. <i>Comput. Biol. Med.</i> 161, 106971.</li>
-<li>Gaur M, et al. (2022). Characterization and comparative genomic analysis of a highly colistin-resistant <i>Chryseobacterium gallinarum</i>. <i>Front. Cell. Infect. Microbiol.</i> 12, 933006.</li></ul>
-<a class="btn" href="https://scholar.google.com/citations?user=QpCV5AsAAAAJ&hl=en">See all on Google Scholar</a></section>
-<section id="projects"><h2>Projects on GitHub</h2><div class="grid" id="repos">
-<a class="card" href="https://github.com/mgaurlab">genome_downloader: bacterial genome downloader written in Rust</a>
-<a class="card" href="https://github.com/mgaurlab">cqd_builder: carbon quantum dot structure builder in Python</a></div></section>
-<section id="contact"><h2>Profiles and contact</h2>
-<a class="btn" href="https://github.com/mgaurlab">GitHub</a><a class="btn" href="https://www.linkedin.com/in/mgaurlab/">LinkedIn</a><a class="btn" href="https://scholar.google.com/citations?user=QpCV5AsAAAAJ&hl=en">Google Scholar</a><a class="btn" href="https://orcid.org/0000-0001-5800-7668">ORCID</a><a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=56046590600">Scopus</a><a class="btn" href="https://www.researchgate.net/profile/Mahendra-Gaur">ResearchGate</a><a class="btn" href="https://vidwan.inflibnet.ac.in/profile/757780">Vidwan</a></section>
-</main><footer class="mu">© 2026 Mahendra Gaur</footer>
-<script>
-fetch('https://api.github.com/users/mgaurlab/repos?sort=updated&per_page=12').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-const l=d.filter(r=>!r.fork&&!r.name.endsWith('.github.io')).slice(0,6);if(!l.length)return;
-const box=document.getElementById('repos');box.textContent='';
-l.forEach(r=>{const a=document.createElement('a');a.className='card';a.href=r.html_url;const h=document.createElement('h3');h.textContent=r.name;const p=document.createElement('p');p.textContent=r.description||r.language||'';a.append(h,p);box.append(a)})}).catch(()=>{});
-</script></body></html>
+
+    // Reading progress bar & back-to-top button
+    const progress = document.getElementById('progress');
+    const toTop = document.getElementById('to-top');
+    addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = h > 0 ? `${(scrollY / h) * 100}%` : '0%';
+      toTop.classList.toggle('show', scrollY > 360);
+    }, { passive: true });
+    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Highlight current section in nav
+    const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const sections = navLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    // Fetch GitHub repositories & apply external-link attributes
+    fetch('https://api.github.com/users/mgaurlab/repos?sort=updated&per_page=12')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => {
+        const list = d.filter(r => !r.fork && !r.name.endsWith('.github.io')).slice(0, 6);
+        if (!list.length) return;
+        const box = document.getElementById('repos');
+        box.textContent = '';
+        list.forEach(r => {
+          const a = document.createElement('a');
+          a.className = 'card';
+          a.href = r.html_url;
+          const h = document.createElement('h3');
+          h.textContent = r.name;
+          const p = document.createElement('p');
+          p.textContent = r.description || r.language || '';
+          a.append(h, p);
+          box.append(a);
+        });
+        secureExternalLinks(box);
+      })
+      .catch(() => {});
+
+    // Subtle molecular network canvas in hero
+    (() => {
+      const hero = document.getElementById('top');
+      if (!hero) return;
+      const c = document.createElement('canvas');
+      const x = c.getContext('2d');
+      c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.28;pointer-events:none';
+      hero.prepend(c);
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let pts = [];
+      function size() {
+        c.width = hero.clientWidth;
+        c.height = hero.clientHeight;
+        pts = Array.from({ length: Math.min(65, Math.floor(c.width / 15)) }, () => ({
+          x: Math.random() * c.width,
+          y: Math.random() * c.height,
+          u: Math.random() * 0.35 - 0.175,
+          v: Math.random() * 0.35 - 0.175
+        }));
+      }
+      function draw() {
+        x.clearRect(0, 0, c.width, c.height);
+        const col = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim();
+        x.fillStyle = x.strokeStyle = col;
+        pts.forEach((p, i) => {
+          if (!still) {
+            p.x += p.u;
+            p.y += p.v;
+            if (p.x < 0 || p.x > c.width) p.u *= -1;
+            if (p.y < 0 || p.y > c.height) p.v *= -1;
+          }
+          x.beginPath();
+          x.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+          x.fill();
+          for (let j = i + 1; j < pts.length; j++) {
+            const q = pts[j];
+            if (Math.hypot(p.x - q.x, p.y - q.y) < 110) {
+              x.beginPath();
+              x.moveTo(p.x, p.y);
+              x.lineTo(q.x, q.y);
+              x.stroke();
+            }
+          }
+        });
+        if (!still) requestAnimationFrame(draw);
+      }
+      addEventListener('resize', () => { size(); if (still) draw(); });
+      size();
+      draw();
+    })();
+  </script>
+</body>
+</html>
