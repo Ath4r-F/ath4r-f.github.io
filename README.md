@@ -1,2 +1,5 @@
-# mgaurlab.github.io
-Personal academic website of Mahendra Gaur: computational biology, microbial genomics and drug discovery.
+# Mahendra Gaur
+
+Source files of my personal academic website: https://mgaurlab.github.io
+
+I work on computational drug discovery, microbial genomics and antimicrobial resistance.
