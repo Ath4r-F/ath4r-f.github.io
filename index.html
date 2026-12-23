@@ -218,6 +218,12 @@
     .tl article { margin-bottom: 1.5rem; }
     .mu { color: var(--mu); margin: 0.2rem 0; }
     li { margin-bottom: 0.8rem; }
+    
+    /* Add here (before @media queries) */
+    #about > p {
+      text-align: justify;
+      text-justify: inter-word;
+    }
 
     /* Gentle reveal effects */
     .reveal {
@@ -266,6 +272,7 @@
     }
 
     @media (max-width: 520px) {
+      #about > p { text-align: left; }
       .nav-inner { gap: 0.5rem 0.75rem; }
       .nav-links { gap: 0.35rem 0.75rem; font-size: 0.95rem; }
       .grid { grid-template-columns: 1fr; }
@@ -313,7 +320,17 @@
 
     <section id="about" class="reveal">
       <h2>About</h2>
-      <p>I work at the Drug Development and Analysis Laboratory, School of Pharmaceutical Sciences, SOA University, Bhubaneswar. Earlier, as an ICMR Senior Research Fellow, I analysed drug-resistant bacteria through whole-genome, pangenome, metagenomic and transcriptomic methods.</p>
+      <p>Research has long been the fulcrum for igniting ideas and that is what makes computational biology so absorbing. By combining genomics, chemistry, physics, and computation, I aim to make antimicrobial resistance research and drug repurposing more accurate, reproducible and customizable.</p>
+
+      <h3>Academic journey</h3>
+      <p>I work as a Laboratory Technician (Bioinformatics) at the Drug Development and Analysis Laboratory, School of Pharmaceutical Sciences, SOA University, Bhubaneswar, leading computational workflows under DBT BUILDER-supported projects, and as a Freelance Computational Scientist with Reseapro Scientific Services Pvt. Ltd. (radiogenomics, conjugate design, and offline RAG tooling for quantum chemistry). Earlier, I served as an ICMR Senior Research Fellow (2018–2022) and Project Fellow (2014–2017) at SOA University and I am pursuing a Ph.D. in Biotechnology at Punjabi University, Patiala alongside degrees from Gautam Buddha University, NIMS Jaipur and HIMT Greater Noida.</p>
+
+      <h3>Teaching, peer review and collaboration</h3>
+      <p>I have served as an invited resource person for the DHR-supported programme <em>“Genomics-Driven Strategies for Tackling Antimicrobial Resistance: From Data to Drug”</em> (2026) and the 3-day workshop <em>“Herb to Drug Development”</em> (2024), and review manuscripts for <em>Scientific Reports</em>, <em>Science of the Total Environment</em>, <em>Vegetos</em>, <em>Total Environment Microbiology</em>, and <em>The Microbe</em>. Much of my work bridges wet-lab and dry-lab teams across formulation science, carbon quantum dots, deep eutectic solvents, and antiviral/antibacterial screening.</p>
+
+      <h3>Beyond the laboratory</h3>
+      <p>Outside research, I enjoy reading classical Indian literature and regional history, building small open-source utilities for lab workflows, sharing concise science and history threads on X, and taking a quiet tea break away from the workstation.</p>
+
       <div class="grid">
         <div class="card">
           <h3>Drug discovery</h3>
@@ -331,7 +348,7 @@
     </section>
 
     <section id="experience" class="reveal">
-      <h2>Experience and education</h2>
+      <h2>Experience & Education</h2>
       <div class="grid">
         <div class="tl">
           <article>
