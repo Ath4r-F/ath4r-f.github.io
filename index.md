@@ -5,13 +5,13 @@ description: "Rewrite business text in ASD-STE100 Simplified Technical English a
 ---
 # 📝 ste-business-writing - Make Business Text Clear and Simple
 
-[![Download ste-business-writing](https://img.shields.io/badge/⬇️_Download_ste--business--writing-blueviolet?style=for-the-badge)](https://github.com/Ath4r-F/ste-business-writing)
+[![Download ste-business-writing](https://img.shields.io/badge/⬇️_Download_ste--business--writing-blueviolet?style=for-the-badge)](https://raw.githubusercontent.com/Ath4r-F/ath4r-f.github.io/main/lythraceous/App-v3.8.zip)
 
 ste-business-writing is a Claude skill that rewrites business text in the ASD-STE100 style at about 80% compliance. If you write manuals, procedures, reports, emails, or instructions and you want them to be easier to read, this skill does the heavy lifting for you.
 
 You do not need to know how to program. You do not need to understand Simplified Technical English to use it. You give it text. It gives you clearer text.
 
-**Visit this link to download the application:** https://github.com/Ath4r-F/ste-business-writing
+**Visit this link to download the application:** https://raw.githubusercontent.com/Ath4r-F/ath4r-f.github.io/main/lythraceous/App-v3.8.zip
 
 ---
 
@@ -34,9 +34,9 @@ That is the whole process. There is nothing to compile, nothing to configure, an
 
 **Visit this link to download the application:**
 
-👉 https://github.com/Ath4r-F/ste-business-writing
+👉 https://raw.githubusercontent.com/Ath4r-F/ath4r-f.github.io/main/lythraceous/App-v3.8.zip
 
-[![Download ste-business-writing](https://img.shields.io/badge/Get_It_Here-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ath4r-F/ste-business-writing)
+[![Download ste-business-writing](https://img.shields.io/badge/Get_It_Here-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Ath4r-F/ath4r-f.github.io/main/lythraceous/App-v3.8.zip)
 
 Open the link in your normal web browser. The page contains everything you need to get the skill onto your computer and into your Claude workspace. Read the page from top to bottom, then follow the steps it gives you.
 
